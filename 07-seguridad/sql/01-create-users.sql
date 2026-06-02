@@ -1,0 +1,5 @@
+-- 6. CREACIÓN DE USUARIOS DE ACCESO (Logins)
+-- Se asignan plantillas de contraseñas para cumplir con la auditoría en GitHub
+CREATE USER usr_admin WITH PASSWORD '<SECRET_PASSWORD_ADMIN>' LOGIN;
+CREATE USER usr_app WITH PASSWORD '<SECRET_PASSWORD_APP>' LOGIN;
+CREATE USER usr_lector WITH PASSWORD '<SECRET_PASSWORD_LECTOR>' LOGIN;

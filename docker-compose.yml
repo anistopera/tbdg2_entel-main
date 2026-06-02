@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: telefonia_db
+    restart: always
+    env_file: .env
+
+    volumes:
+      - ./data:/var/lib/postgresql/data
+      - ./06-sql:/docker-entrypoint-initdb.d
+      - ./08-datos:/datos_csv
+      - ./postgresql.conf:/etc/postgresql/postgresql.conf
+      - ./pg_hba.conf:/etc/postgresql/pg_hba.conf
+
+      # INYECCIÓN DE SEGURIDAD VIRTUAL (Se ejecutan como paso 13, DESPUÉS de los triggers)
+      - ./07-seguridad/sql/04-revokes.sql:/docker-entrypoint-initdb.d/13a-revokes.sql
+      - ./07-seguridad/sql/02-create-roles.sql:/docker-entrypoint-initdb.d/13b-create-roles.sql
+      - ./07-seguridad/sql/01-create-users.sql:/docker-entrypoint-initdb.d/13c-create-users.sql
+      - ./07-seguridad/sql/03-grants.sql:/docker-entrypoint-initdb.d/13d-grants.sql
+      - ./07-seguridad/sql/08-esquemas.sql:/docker-entrypoint-initdb.d/13e-esquemas.sql
+
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf", "-c", "hba_file=/etc/postgresql/pg_hba.conf"]
+    ports:
+      - "5432:5432"

@@ -1,0 +1,3 @@
+-- =========================================================================
+-- El sql de este archivo se encuentra en la carpeta 07-seguridad dentro de la carpeta sql dividido en los distintos archivos divididos ahi
+-- =========================================================================
